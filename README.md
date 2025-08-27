@@ -34,14 +34,14 @@ It includes database schema design, sample data, and queries for:
 
 ## 🔍 Example Queries
 ```sql
--- Find available trains between two stations
+
 SELECT train_no, train_name, departure_time, arrival_time 
 FROM Trains 
 WHERE source = 'Delhi' AND destination = 'Mumbai';
 
--- Book a ticket
+
 INSERT INTO Bookings (user_id, train_no, seat_no, status) 
 VALUES (1, 101, 'S1-45', 'Confirmed');
 
--- Cancel a ticket
+
 UPDATE Bookings SET status = 'Cancelled' WHERE booking_id = 5;

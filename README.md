@@ -29,6 +29,16 @@ The system allows users to:
   - Transactions  
 
 ---
+## 📂 Project Files
+
+| File Name | Description |
+|------------|--------------|
+| **`schema_improved.sql`** | Defines the complete database schema — creates all tables (`Users`, `Trains`, `Coaches`, `Seats`, `Bookings`, `Payments`, `Booking_Status_Log`) along with constraints and foreign keys. |
+| **`data_improved.sql`** | Inserts initial sample data for testing — includes users, trains, coaches, seats, bookings, and payments. Can be re-run safely as it truncates tables before inserting. |
+| **`stored_procedures.sql`** | Contains both stored procedures: `sp_create_booking` (for booking tickets and payments) and `sp_cancel_booking` (for cancelling tickets and issuing refunds). |
+| **`queries_improved.sql`** | Includes all analytical SQL queries for admin reports — seat availability, train utilization, user booking history, and total revenue per train/date. |
+| **`test.sql`** | End-to-end testing script — validates successful booking, duplicate booking prevention, cancellations, refunds, and database integrity. |
+
 
 ## 🗄️ Database Schema (Final Design)
 
@@ -61,16 +71,3 @@ It:
 - Creates a corresponding payment record  
 - Updates booking status to “Confirmed”
 
-**Call Example:**
-```sql
-CALL sp_create_booking(
-  3,                -- user_id
-  101,              -- train_no
-  '2025-10-15',     -- travel_date
-  2,                -- seat_id
-  1500.00,          -- fare
-  'UPI',            -- payment_method
-  @booking_id,      -- OUT booking_id
-  @payment_status,  -- OUT payment_status
-  @error_msg        -- OUT error message
-);

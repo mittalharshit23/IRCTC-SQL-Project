@@ -71,3 +71,30 @@ It:
 - Creates a corresponding payment record  
 - Updates booking status to “Confirmed”
 
+### 2️⃣ `sp_cancel_booking`
+
+Handles **cancellation** and **refund processing**.
+It:
+-Updates booking status to Cancelled
+-Updates associated payment status to Refunded
+-Inserts a log entry into Booking_Status_Log
+
+### 🔁 `Trigger`
+🔹 trg_bookings_status_change
+
+Purpose:
+Automatically logs booking status transitions into Booking_Status_Log whenever a booking’s status changes.
+
+## 📊 Analytical Queries (`queries_improved.sql`)
+
+These SQL queries are used for **reporting and analytics** in the IRCTC Railway Reservation System.  
+They help administrators monitor train performance, seat utilization, and revenue.
+
+| Query | Description |
+|--------|-------------|
+| **Seat Availability** | Lists all seats for a train on a given date, showing whether they are *Available*, *Confirmed*, or *Pending*. |
+| **Revenue Report** | Calculates total revenue collected per train for each travel date. |
+| **User Booking History** | Displays complete booking details for a specific passenger. |
+| **Train Utilization** | Calculates seat occupancy percentage for each train run. |
+
+
